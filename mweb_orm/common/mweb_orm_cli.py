@@ -11,7 +11,9 @@ _identity_cli_mweb_app: MWebBase | None = None
 def initialize():
     asyncio.run(_initialize_async())
 
+
 async def _initialize_async():
+    await mweb_orm.reset_engines()
     async with _identity_cli_mweb_app.app_context():
         await mweb_orm.create_drop_all_model(action="create")
         Console.blue("Successfully Initialized Database & Models", bold=True, system_log=True)

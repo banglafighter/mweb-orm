@@ -1,3 +1,5 @@
+from sqlalchemy import inspect
+
 from mw_common import Console, MwException
 from mweb.engine.mweb_registry import MWebRegistry
 from .mweb_orm_actions import MWebORMActions
@@ -103,6 +105,20 @@ class MWebORM(MWebORMProps, MWebORMActions):
         if None in db_key_to_models:
             default_models = db_key_to_models[None]
         await self._create_drop_model_by_data(db_key=db_key, models=default_models, action=action)
+
+    async def model_exists(self, model, db_key: str | None = None) -> bool:
+        engine = self.get_engine(db_key=db_key)
+        async with engine.connect() as connection:
+            return await connection.run_sync(
+                lambda conn: inspect(conn).has_table(
+                    model.__table__.name,
+                    schema=model.__table__.schema,
+                )
+            )
+
+    async def reset_engines(self) -> None:
+        for engine in self._engines.values():
+            await engine.dispose(close=False)
 
 
 mweb_orm = MWebORM()
