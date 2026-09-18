@@ -117,8 +117,13 @@ class MWebORM(MWebORMProps, MWebORMActions):
             )
 
     async def reset_engines(self) -> None:
-        for engine in self._engines.values():
-            await engine.dispose(close=False)
+        engines = list(self._engines.values())
+        self._engines.clear()
 
+        for engine in engines:
+            try:
+                await engine.dispose()
+            except Exception as e:
+                Console.error(f"Failed to dispose database engine: {e}", system_log=True)
 
 mweb_orm = MWebORM()
