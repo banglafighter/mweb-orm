@@ -6,9 +6,10 @@ from .orm.mweb_orm import mweb_orm
 from .orm.mweb_orm_data import DBConnectionData
 from .query import MWebQueryProcessor
 from .common import Pagination
-from sqlalchemy import and_ as sa_and_, or_ as sa_or_, func as sa_func, Integer as _Integer
+from sqlalchemy import and_ as sa_and_, or_ as sa_or_, func as sa_func, Integer as _Integer, case as _case
 from sqlalchemy.orm import make_transient as sa_make_transient
 
+case = _case
 and_ = sa_and_
 or_ = sa_or_
 make_transient = sa_make_transient
